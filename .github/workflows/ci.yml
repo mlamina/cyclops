@@ -15,7 +15,9 @@ concurrency:
 
 jobs:
   CI:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: since that became 26.04, its PortAudio fails on import with no PulseAudio
+    # server running, before the first test (arc-eng/hq#2244).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
